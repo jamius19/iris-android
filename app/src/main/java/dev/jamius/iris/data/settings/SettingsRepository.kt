@@ -187,6 +187,10 @@ class SettingsRepository(
         dataStore.edit { it[Keys.PANEL_WIDTH_PERCENT] = percent }
     }
 
+    suspend fun setKeepScreenOn(enabled: Boolean) {
+        dataStore.edit { it[Keys.KEEP_SCREEN_ON] = enabled }
+    }
+
     suspend fun setHistoryEnabled(enabled: Boolean) {
         dataStore.edit { it[Keys.HISTORY_ENABLED] = enabled }
     }
@@ -335,6 +339,7 @@ internal object Keys {
     val BUBBLE_Y_FRACTION = floatPreferencesKey("bubble_y_fraction")
     val PANEL_LINES = intPreferencesKey("panel_lines")
     val PANEL_WIDTH_PERCENT = intPreferencesKey("panel_width_percent")
+    val KEEP_SCREEN_ON = booleanPreferencesKey("keep_screen_on")
     val HISTORY_ENABLED = booleanPreferencesKey("history_enabled")
     val HISTORY_LIMIT = intPreferencesKey("history_limit")
 }
@@ -418,6 +423,7 @@ internal fun Preferences.toSettings(storedSecrets: Set<Secret>): Settings {
         bubbleYFraction = this[Keys.BUBBLE_Y_FRACTION] ?: Settings.DEFAULT_BUBBLE_Y_FRACTION,
         panelLines = this[Keys.PANEL_LINES] ?: Settings.DEFAULT_PANEL_LINES,
         panelWidthPercent = this[Keys.PANEL_WIDTH_PERCENT] ?: Settings.DEFAULT_PANEL_WIDTH_PERCENT,
+        keepScreenOn = this[Keys.KEEP_SCREEN_ON] ?: true,
         historyEnabled = this[Keys.HISTORY_ENABLED] ?: true,
         historyLimit = this[Keys.HISTORY_LIMIT]?.takeIf { it in Settings.HISTORY_LIMITS }
             ?: Settings.DEFAULT_HISTORY_LIMIT,

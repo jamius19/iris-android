@@ -46,7 +46,8 @@ import kotlin.math.roundToInt
  * WRAP_CONTENT window is just the button at rest, plus the blur margin on API 33+ ([blurMarginPx]).
  *
  * The overlay owns no dictation logic: [onButtonTap] and [onPillTap] report taps, the owner drives [setStatus],
- * [setLevel] and [showText]/[hideText]. [onMoved] reports where the user dropped the bubble, for persisting.
+ * [setLevel], [showText]/[hideText] and [setKeepScreenOn]. [onMoved] reports where the user dropped the bubble, for
+ * persisting.
  */
 class BubbleOverlay(
     private val context: Context,
@@ -462,6 +463,11 @@ class BubbleOverlay(
         placePanel()
         windowManager.updateViewLayout(panel, panelParams)
         setPanelText() // Re-trims from the full panelText, so more lines bring older words back.
+    }
+
+    /** Holds the screen on while the stack window is shown; kept across hide/show (a view flag). */
+    fun setKeepScreenOn(on: Boolean) {
+        stack.keepScreenOn = on
     }
 
     /** Top of the on-screen keyboard in display pixels, or null if none is shown. The bubble stays above it. */

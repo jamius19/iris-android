@@ -99,6 +99,9 @@ Provider differences are interface members (`sampleRate(model)`, `streams`, `liv
 - **Bubble window margin** (API 33+): the stack window is `blurMarginPx` bigger on each side (blur room,
   `FLAG_LAYOUT_NO_LIMITS`), with taps limited to the content by `setTouchableRegion`. Position by
   `bubbleX` / `buttonY` (the button); `bubbleParams.x/y` is the window, not the button.
+- **Screen off ends dictation**: the keyguard takes focus (focus loss cancels Listening) and the service loses the
+  mic (`BIND_FOREGROUND_SERVICE_WHILE_AWAKE`). "Keep Screen On" (default on) sets `stack.keepScreenOn` while
+  Listening or Finalizing. Don't swap in a wake lock.
 - **Insertion quirks**: apps may report a placeholder as text with selection -1 (WhatsApp): paste instead of
   `SET_TEXT`. A keyboard-only field (ChatGPT) needs the node tree walked once to find the editable node. Google
   Keep shows `SET_TEXT` text but never puts it in its note (Enter breaks, the text is gone on leaving): apps in

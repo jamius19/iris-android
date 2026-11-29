@@ -172,3 +172,15 @@ mic is silent, so every real-voice item is still unverified. Run the relevant gr
   text.
 - An R8 release build on an arm64 phone launches and opens History (java.time and the stdlib calls; see the
   `Kt__*` gotcha).
+
+## Keep screen on
+- Screen timeout 15 s, dictate > 30 s: the screen stays on, and stop inserts the text.
+- Slow Finalizing past the timeout: the screen stays on until Done/Error, then goes off after the normal timeout.
+- `adb shell dumpsys power | rg -i "SCREEN_BRIGHT_WAKE_LOCK.*WindowManager"` shows a line while
+  Listening/Finalizing, and none once Idle/Done/Error (all versions). On newer Android,
+  `adb shell dumpsys window | rg -i mHoldScreenWindow` also names the Iris overlay.
+- Setting off: the timeout turns the screen off mid-Listening and the session is cancelled (old behaviour).
+- The power button mid-Listening still cancels (out of scope).
+- Leaving the field mid-Finalizing: the bubble hides, the screen may time out, and the session still finishes.
+  Returning to the field holds the screen again.
+- Check on Android 11-12 and HyperOS.

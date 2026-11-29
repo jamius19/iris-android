@@ -13,8 +13,9 @@ import dev.jamius.iris.ui.components.Saver
 import dev.jamius.iris.ui.components.Section
 import dev.jamius.iris.ui.components.Separator
 import dev.jamius.iris.ui.components.SliderGroup
+import dev.jamius.iris.ui.components.SwitchRow
 
-/** Appearance: the live-text panel's size (applied live by the overlay). */
+/** Appearance: the live-text panel's size and keeping the screen on (applied live by the overlay). */
 @Composable
 fun AppearancePage(settings: Settings, repository: SettingsRepository, saver: Saver, onBack: () -> Unit) {
     PageScaffold(title = "Appearance", onBack = onBack) {
@@ -39,6 +40,15 @@ fun AppearancePage(settings: Settings, repository: SettingsRepository, saver: Sa
                 step = 10,
                 valueText = ::percentText,
                 onSave = { repository.setPanelWidthPercent(it) },
+                saver = saver
+            )
+        }
+        Section("Screen") {
+            SwitchRow(
+                title = "Keep Screen On",
+                subtitle = "Keeps the screen awake while you dictate.",
+                checked = settings.keepScreenOn,
+                onSave = { repository.setKeepScreenOn(it) },
                 saver = saver
             )
         }

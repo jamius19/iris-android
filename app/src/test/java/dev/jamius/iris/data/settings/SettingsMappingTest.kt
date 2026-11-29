@@ -116,6 +116,7 @@ class SettingsMappingTest {
         assertEquals(Settings.DEFAULT_BUBBLE_Y_FRACTION, settings.bubbleYFraction)
         assertEquals(Settings.DEFAULT_PANEL_LINES, settings.panelLines)
         assertEquals(Settings.DEFAULT_PANEL_WIDTH_PERCENT, settings.panelWidthPercent)
+        assertTrue(settings.keepScreenOn)
         assertTrue(settings.historyEnabled)
         assertEquals(Settings.DEFAULT_HISTORY_LIMIT, settings.historyLimit)
         assertEquals(20, settings.historyLimit)
@@ -154,6 +155,7 @@ class SettingsMappingTest {
             Keys.BUBBLE_Y_FRACTION to 0.75f,
             Keys.PANEL_LINES to 5,
             Keys.PANEL_WIDTH_PERCENT to 70,
+            Keys.KEEP_SCREEN_ON to false,
             Keys.CUSTOM_CLEANUP_PROVIDERS to encodeCustomProviders(customProviders),
             Keys.HISTORY_ENABLED to false,
             Keys.HISTORY_LIMIT to 50,
@@ -207,6 +209,7 @@ class SettingsMappingTest {
         assertEquals(0.75f, settings.bubbleYFraction)
         assertEquals(5, settings.panelLines)
         assertEquals(70, settings.panelWidthPercent)
+        assertFalse(settings.keepScreenOn)
         assertFalse(settings.historyEnabled)
         assertEquals(50, settings.historyLimit)
     }

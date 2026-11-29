@@ -119,6 +119,8 @@ data class Settings(
     val panelLines: Int,
     /** Panel's max width as a percent of the display width. */
     val panelWidthPercent: Int,
+    /** Keep the screen on while a dictation is listening or finalizing (overlay window flag, no wake lock). */
+    val keepScreenOn: Boolean,
     /** Save delivered dictations to History. */
     val historyEnabled: Boolean,
     /** Entries History keeps (newest). One of [HISTORY_LIMITS]; any other stored value means the default. */

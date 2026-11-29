@@ -63,6 +63,9 @@ class IrisAccessibilityService : AccessibilityService() {
     /** Set by [refreshFocus] and by [hideBubble] after its debounce, for [updateModelIdle]. */
     private var bubbleShown = false
 
+    /** The Keep Screen On setting, for [updateKeepScreenOn]. */
+    private var keepScreenOn = false
+
     /**
      * The input-focused node the bubble is shown for: editable, or (keyboard only) not editable or null. Call
      * `refresh()` before acting on it.
@@ -116,6 +119,8 @@ class IrisAccessibilityService : AccessibilityService() {
                 container.onDeviceRecognizer.setUnloadMinutes(it.onDeviceUnloadMinutes)
                 if (!it.sttOnDevice) container.onDeviceRecognizer.release() // No-op when nothing is loaded.
                 overlay.setPanelSize(it.panelLines, it.panelWidthPercent) // Skips unchanged values.
+                keepScreenOn = it.keepScreenOn
+                updateKeepScreenOn() // Re-applies on any settings change.
             }
         }
         scope.launch { dictation.level.collect { this@IrisAccessibilityService.overlay?.setLevel(it) } }
@@ -123,6 +128,7 @@ class IrisAccessibilityService : AccessibilityService() {
             dictation.state.collect {
                 render(it)
                 updateModelIdle()
+                updateKeepScreenOn()
                 warmUpStt() // A finished session used up the warmed connection; warm one for the next.
             }
         }
@@ -225,6 +231,13 @@ class IrisAccessibilityService : AccessibilityService() {
         val state = dictation?.state?.value
         val busy = state is DictationState.Listening || state is DictationState.Finalizing
         (application as IrisApp).container.onDeviceRecognizer.setIdle(!bubbleShown && !busy)
+    }
+
+    /** Holds the screen on (setting on) while a dictation is listening or finalizing, so a timeout doesn't end it. */
+    private fun updateKeepScreenOn() {
+        val state = dictation?.state?.value
+        val busy = state is DictationState.Listening || state is DictationState.Finalizing
+        overlay?.setKeepScreenOn(keepScreenOn && busy)
     }
 
     private fun render(state: DictationState) {
