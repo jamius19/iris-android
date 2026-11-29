@@ -8,6 +8,9 @@ Choices that can look like bugs or omissions. Each was decided on purpose; chang
 - **No retry or skip for cleanup.** Any failure inserts the raw transcript with a notice.
 - **The previous clipboard isn't restored** after a paste fallback.
 - **The cleaned text is never shown in the panel**, only the STT transcript.
+- **Keep Screen On is the overlay window's `FLAG_KEEP_SCREEN_ON`**, not a wake lock. It works only while the bubble
+  window is shown: Finalizing with the bubble hidden doesn't hold the screen, but focus loss doesn't cancel it
+  either. The power button still cancels a Listening session.
 
 ## Audio
 - **VAD assumes no provider bills a session that got no audio.** Soniox real-time is the exception (wall-clock).
